@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Signal Desk | Requirements analysis by Eric Rusch</title>
+<meta name="description" content="Compare conflicting meeting notes and draft requirements, user stories and acceptance tests in your browser.">
+<link rel="stylesheet" href="style.css"><script defer src="model.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><div class="wrap">
+<div class="top"><a href="https://github.com/errusch" class="name">Eric Rusch</a><a href="#method">How it works ↓</a></div>
+<div class="hero"><div class="tag">03 &nbsp; / &nbsp; Requirements analysis</div>
+<h1><em>Signal</em> Desk <svg viewBox="0 0 90 60" aria-hidden="true"><path d="M2 25v10m6-19v28m6-22v16m6-26v36m6-45v54m6-43v32m6-30v28m6-18v8m6-14v20m6-30v40m6-43v46m6-35v24m6-26v28m6-19v10m6-14v18" stroke="currentColor" stroke-width="3"/></svg></h1>
+<p>Two people can sit through the same meeting and leave with different answers. I’d want to sort that out before anyone starts building.</p>
+</div></div></header>
+<main class="wrap">
+<noscript>This tool needs JavaScript to analyze notes on your device.</noscript>
+<div class="bar"><div class="tabs" role="group" aria-label="Fictional meeting examples"><button data-example="refunds">Refunds</button><button data-example="delivery">Delivery</button><button data-example="access">Access</button></div><button id="blank">Use my notes</button></div>
+<div class="layout">
+<aside>
+<div class="row"><h2>Meeting notes</h2><span class="id" id="count"></span></div>
+<label for="notes">Start a new line for each speaker. You can put their name or team before a colon.</label>
+<textarea id="notes" maxlength="10000" spellcheck="false" autocomplete="off" placeholder="Paste your notes here."></textarea>
+<button class="primary" id="run">Analyze notes <span>→</span></button>
+<p class="meta" id="message" role="status"></p>
+<p class="privacy">Your notes stay in this tab. Refreshing clears your changes. Use examples that leave out personal and confidential details.</p>
+</aside>
+<section id="results" aria-labelledby="heading">
+<div class="row"><h2 id="heading" tabindex="-1">Review</h2><button id="download">Export ↓</button></div>
+<div id="summary"></div>
+<div id="views" class="views" role="group" aria-label="Review sections"></div>
+<div id="out"></div>
+</section></div>
+<section id="method">
+<h2>How it works</h2>
+<p>I’d ask Finance whether the $250 limit applies to every refund or just some of them. Until someone answers, I’d keep both amounts in the notes. Choosing one now could turn a misunderstanding into a test the team is expected to pass.</p>
+<p>A small text classifier learns from fictional examples in this tab. It sorts statements into requests, questions and background information. Rules check for differences in numbers or permissions when two requests share enough words. Templates turn the requests into drafts.</p>
+<p>The tool can miss a conflict if two people use different terms. It can also flag two limits that apply to different groups. Review the source lines, correct any labels and confirm the draft with the people who made the request.</p>
+<a href="https://github.com/errusch/requirements-analyst">Read the model and tests on GitHub ↗</a>
+</section>
+</main>
+<dialog id="export"><h2>Save your review</h2><p>The download includes your original notes and any edits. Keep it somewhere appropriate for the information you entered.</p><button class="primary" id="md">Download review (.md)</button><button id="csv">Download traceability matrix (.csv)</button><button id="close">Cancel</button></dialog>
+<footer class="wrap">Eric Rusch &nbsp; / &nbsp; <a href="https://github.com/errusch">Portfolio</a></footer>
+</body></html>
