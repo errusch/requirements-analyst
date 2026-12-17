@@ -1,39 +1,54 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Signal Desk | Compare meeting notes</title>
 <meta name="description" content="Compare conflicting meeting notes and draft requirements, user stories and acceptance tests in your browser.">
-<link rel="stylesheet" href="style.css"><script defer src="model.js"></script><script defer src="app.js"></script>
-</head><body>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to review</a>
 <header><div class="wrap masthead">
-<h1>Signal Desk</h1>
-<nav><a href="#method">How it works</a><a href="https://github.com/errusch">Eric Rusch</a></nav></div></header>
+<h1><svg aria-hidden="true" width="36" height="34" viewBox="0 0 36 34" fill="currentColor"><path d="M0 4h32v5H0zm0 10h16v5H0zm20 0h16v5H20zM4 24h32v5H4z"/></svg>Signal Desk</h1>
+<nav><a href="#method">How it works</a><a href="https://github.com/errusch">Eric Rusch</a></nav>
+</div></header>
 <main class="wrap">
-<noscript>This tool needs JavaScript to analyze notes on your device.</noscript>
-<div class="bar"><span>Fictional meetings</span><div class="tabs" role="group" aria-label="Fictional meeting examples"><button data-example="refunds">Refunds</button><button data-example="delivery">Delivery</button><button data-example="access">Access</button></div><button id="blank">Use my notes</button></div>
+<noscript>Allow JavaScript to analyze notes on your device.</noscript>
+<div class="bar"><span>Fictional meetings</span>
+<div class="tabs" role="group" aria-label="Fictional meeting examples">
+<button data-example="approval">Approval</button><button data-example="refunds">Refund limits</button><button data-example="delivery">Delivery</button><button data-example="access">Access</button>
+</div><button id="blank">Use my notes</button></div>
 <div class="layout">
-<aside>
-<div class="row"><h2>Meeting notes</h2><span class="id" id="count"></span></div>
-<label for="notes">Start a new line for each speaker. You can include their name or team.</label>
-<textarea id="notes" maxlength="10000" spellcheck="false" autocomplete="off" placeholder="Paste your notes here."></textarea>
-<button class="primary" id="run">Analyze notes</button>
-<p class="meta" id="message" role="status"></p>
-<p class="privacy">Your notes stay in this tab. Leave out confidential details and export your review before refreshing.</p>
+<aside aria-labelledby="notes-heading">
+<div class="row"><h2 id="notes-heading">Meeting notes</h2><button id="edit" aria-controls="editor">Edit notes</button></div>
+<div id="transcript"></div>
+<div id="editor">
+<label for="notes">Start a new line for each speaker. Include a name or team if you know it.</label>
+<textarea id="notes" name="notes" maxlength="10000" spellcheck="false" autocomplete="off" placeholder="Finance: Agents must get manager approval…"></textarea>
+<div class="row"><span id="count"></span><button class="primary" id="run">Analyze notes</button></div>
+<p id="message" role="status"></p>
+</div>
+<p class="privacy">Your notes stay in this tab. Leave out confidential details and download your review before you leave.</p>
 </aside>
 <section id="results" aria-labelledby="heading">
 <div class="row"><h2 id="heading" tabindex="-1">Review</h2><button id="download">Export review</button></div>
-<div id="summary"></div>
+<div id="summary" role="status"></div>
 <div id="views" class="views" role="group" aria-label="Review sections"></div>
 <div id="out"></div>
 </section></div>
 <section id="method">
 <h2>How it works</h2>
-<p>In the refund example, a $300 payment passes one team’s test and fails the other’s. I’d ask Finance and the service desk which refunds each limit covers before handing the test to a developer.</p>
-<p>A small text classifier learns from fictional examples in this tab. It sorts statements into requests, questions and background information. Rules check for differences in numbers or permissions when two requests share enough words. Templates turn the requests into drafts.</p>
-<p>The tool can miss a conflict if two people use different terms. It can also flag two limits that apply to different groups. Review the source lines, correct any labels and confirm the draft with the people who made the request.</p>
+<div>
+<p>I’d take a $250 refund back to Finance and the service desk. The customer is on the phone. Does the agent need a manager to sign off? Before I’d put that in a test, I’d confirm who owns the policy and when it takes effect.</p>
+<p>Signal Desk learns from fictional examples in this tab. A text classifier sorts statements into requests, questions and background. Rules compare requests that share enough words. They can pick up different amounts, deadlines or permissions. Templates draft a requirement and a test.</p>
+<p>The tool can miss a conflict if two people use different terms. It can also flag two limits that apply to different groups. Select a line to check the source. Correct labels under All notes and confirm any changes with the people who made the request.</p>
 <a href="https://github.com/errusch/requirements-analyst">Read the model and tests on GitHub</a>
-</section>
+</div></section>
 </main>
-<dialog id="export"><h2>Save your review</h2><p>The download includes the original notes and your edits. Save it somewhere private.</p><button class="primary" id="md">Download review (.md)</button><button id="csv">Download traceability matrix (.csv)</button><button id="close">Cancel</button></dialog>
+<dialog id="export" aria-labelledby="save-heading"><h2 id="save-heading">Save your review</h2><p>The download includes the original notes and your edits. Save it somewhere private.</p><button class="primary" id="md">Download review (.md)</button><button id="csv">Download traceability matrix (.csv)</button><button id="close">Cancel</button></dialog>
 <footer class="wrap"><a href="https://github.com/errusch">More work by Eric Rusch</a></footer>
 </body></html>

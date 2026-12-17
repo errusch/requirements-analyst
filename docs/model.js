@@ -41,6 +41,11 @@ function train(examples){
 }
 const classify=train(corpus);
 const samples={
+ approval:`Service desk: Agents must get manager approval for refunds over $250.
+Finance: Agents must get manager approval for refunds of $250 or more.
+Operations: Send customers a receipt when a refund clears.
+Service desk: Who approves a refund if the manager is away?
+Finance: Today we look up the original payment by hand.`,
  refunds:`Service desk: Agents can issue refunds up to $500 without a manager’s approval so customers don’t have to wait for a callback.
 Finance: Agents can issue refunds up to $250 without a manager’s approval so larger refunds get a second review.
 Operations: Send customers a receipt when a refund clears.
@@ -74,9 +79,54 @@ function measure(s){
   return {value:Number(m[2].replaceAll(',',''))*(scale||1),unit:scale?'seconds':unit,text:m[0].trim()};
  });
 }
+// Compare dollar conditions in cents. A clause that does not match an amount
+// says nothing about any other policy that might apply to that transaction.
+const amountPattern=String.raw`\$(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?(?!\d|[.,]\d|[A-Za-z])`;
+function cents(s){
+ if(!/^\$?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?$/.test(s))return null;
+ const clean=s.replace(/^\$/,'').replaceAll(',','');
+ const [whole,fraction='']=clean.split('.');
+ const n=Number(whole)*100+Number(fraction.padEnd(2,'0'));
+ return Number.isSafeInteger(n)&&n<1e13?n:null;
+}
+const dollars=n=>'$'+(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function interval(text){
+ const clause=text.split(/\s+so\s/i)[0];
+ const amounts=clause.match(new RegExp(amountPattern,'g'))||[];
+ if((clause.match(/\$/g)||[]).length!==amounts.length||amounts.some(s=>cents(s)===null))return null;
+ // Endpoints of "from ... to ..." are provisional and must be confirmed.
+ if(amounts.length===2){
+  const pair=clause.match(new RegExp(String.raw`\b(?:from|between)\s+(${amountPattern})\s+(?:to|through|and)\s+(${amountPattern})`,'i'));
+  if(!pair||cents(pair[1])>cents(pair[2]))return null;
+  return {low:cents(pair[1]),high:cents(pair[2]),phrase:pair[0],range:true};
+ }
+ if(amounts.length!==1)return null;
+ const match=clause.match(new RegExp(String.raw`(?:\b(up to|at least|at most|more than|over|above|under|below|less than|greater than)\s+)?(${amountPattern})(?:\s+(or more|or less|or above|or below|and above|and over|or higher|or lower))?`,'i'));
+ const [,before,amount,after]=match;
+ if(!!before===!!after||/\b(?:no|not)\s+$/i.test(clause.slice(0,match.index)))return null;
+ const op=(before||after).toLowerCase(),n=cents(amount);
+ let low=0,high=Infinity;
+ if(/^(over|above|more than|greater than)$/.test(op))low=n+1;
+ else if(/^(under|below|less than)$/.test(op))high=n-1;
+ else if(/^(at least|or more|or above|and above|and over|or higher)$/.test(op))low=n;
+ else high=n;
+ return {low,high,phrase:match[0]};
+}
+function applies(rule,n){return n>=rule.low&&n<=rule.high}
+function exampleAmount(first,second){
+ if(!first||!second)return null;
+ const candidates=[first.low,second.low,first.high+1,second.high+1,first.high,second.high];
+ return candidates.find(n=>Number.isFinite(n)&&n<1e13&&n>=0&&applies(first,n)!==applies(second,n))??null;
+}
 function conflict(a,b){
  const left=terms(a.text.split(/\s+so\s/i)[0]),right=terms(b.text.split(/\s+so\s/i)[0]),common=[...left].filter(w=>right.has(w));
  if(common.length<2||common.length/Math.min(left.size,right.size)<.6)return '';
+ const first=interval(a.text),second=interval(b.text);
+ if(first&&second){
+  const n=exampleAmount(first,second);
+  if(n!==null)return 'At '+dollars(n)+', “'+first.phrase+'” and “'+second.phrase+'” give different results. Do they cover the same situation?';
+  if(negative.test(a.text)===negative.test(b.text))return '';
+ }
  const x=measure(a.text),y=measure(b.text);
  if(x.length===1&&y.length===1&&x[0].unit===y[0].unit&&x[0].value!==y[0].value)
   return 'One note says '+x[0].text+' and the other says '+y[0].text+'. Do those limits apply to the same situation?';
@@ -115,7 +165,7 @@ function draft(text,speaker){
  if(!reason)story+=' The business reason still needs confirmation.';
  const rule=plain+'.';
  let criteria='The reviewer can demonstrate the requested behavior using a test record. '+rule;
- if(m&&!negative.test(main))criteria=m[1]+' '+(system?'must':'can')+' '+goal+'.';
+ if(m&&!negative.test(main))criteria=main+'.';
  if(!m&&/^[a-z]+ .+ when /i.test(main)){
   const [action,event]=main.split(/ when /i);
   criteria='When '+event+', '+lower(action)+'.';
@@ -145,6 +195,17 @@ function draft(text,speaker){
   test='Try a populated report and an empty one, then repeat with a second role.';
   expected='Compare the exported records with the source and check which fields each role may see.';
  }
+ const scope=interval(main);
+ if(scope&&!negative.test(main)&&!/up to \$/i.test(main)){
+  const edge=measure(main).filter(x=>x.unit==='usd');
+  criteria=rule;
+  if(!ask.some(q=>q.includes('exactly at')))ask.push('Who confirms which amounts fall within “'+scope.phrase+'”?');
+  test=edge.map(x=>{
+   const n=cents(x.text);
+   return 'Test '+[n-1,n,n+1].filter(v=>v>=0).map(dollars).join(', ')+'.';
+  }).join(' ');
+  expected='Confirm whether “'+scope.phrase+'” applies to each amount. Check who handles any exceptions.';
+ }
  if(unclear)criteria=rule;
  return {story,rule,ask,criteria:unclear?'Agree on a measurable replacement for “'+unclear+'” before testing. '+rule:criteria,test,expected};
 }
@@ -170,4 +231,4 @@ function compare(rows){
  }
  return pairs;
 }
-if(typeof module!=='undefined')module.exports={corpus,train,classify,samples,parse,compare,conflict,draft,intent,measure};
+if(typeof module!=='undefined')module.exports={corpus,train,classify,samples,parse,compare,conflict,draft,intent,measure,cents,dollars,interval,applies,exampleAmount};
