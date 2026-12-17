@@ -838,35 +838,4 @@
 <path d="M1056 493l-16 -20 14 9 2 -24 3 24 15 -11 -13 21Z" fill="#160f28" stroke="none" stroke-width="1"/>
 <rect x="0" y="0" width="1440" height="480" fill="url(#dots)"/>
 <rect x="0" y="0" width="1440" height="480" fill="url(#veil)"/>
-<text x="55" y="74" font-family="monospace" font-size="23" font-weight="bold" fill="#ff9963" letter-spacing="2">03  /  REQUIREMENTS ANALYSIS</text>
-<text x="43" y="201" font-family="Georgia,serif" font-size="139" font-weight="bold" fill="#fff3ce" font-style="italic" letter-spacing="-7">Signal</text>
-<text x="47" y="325" font-family="Arial,sans-serif" font-size="150" font-weight="bold" fill="#fff3ce" letter-spacing="-8">Desk</text>
-<rect x="424" y="277" width="3" height="10" fill="#ff9963"/>
-<rect x="430" y="276.5" width="3" height="11" fill="#ff9963"/>
-<rect x="436" y="273.5" width="3" height="17" fill="#ff9963"/>
-<rect x="442" y="274.5" width="3" height="15" fill="#ff9963"/>
-<rect x="448" y="273.5" width="3" height="17" fill="#ff9963"/>
-<rect x="454" y="265" width="3" height="34" fill="#ff9963"/>
-<rect x="460" y="270.5" width="3" height="23" fill="#ff9963"/>
-<rect x="466" y="272.5" width="3" height="19" fill="#ff9963"/>
-<rect x="472" y="248.5" width="3" height="67" fill="#ff9963"/>
-<rect x="478" y="248" width="3" height="68" fill="#ff9963"/>
-<rect x="484" y="260" width="3" height="44" fill="#ff9963"/>
-<rect x="490" y="270.5" width="3" height="23" fill="#ff9963"/>
-<rect x="496" y="271.5" width="3" height="21" fill="#ff9963"/>
-<rect x="502" y="272" width="3" height="20" fill="#ff9963"/>
-<rect x="508" y="263.5" width="3" height="37" fill="#ff9963"/>
-<rect x="514" y="266" width="3" height="32" fill="#ff9963"/>
-<rect x="520" y="243.5" width="3" height="77" fill="#ff9963"/>
-<rect x="526" y="258.5" width="3" height="47" fill="#ff9963"/>
-<rect x="532" y="251" width="3" height="62" fill="#ff9963"/>
-<rect x="538" y="259.5" width="3" height="45" fill="#ff9963"/>
-<rect x="544" y="273.5" width="3" height="17" fill="#ff9963"/>
-<rect x="550" y="269.5" width="3" height="25" fill="#ff9963"/>
-<rect x="556" y="269.5" width="3" height="25" fill="#ff9963"/>
-<rect x="562" y="272" width="3" height="20" fill="#ff9963"/>
-<rect x="568" y="276" width="3" height="12" fill="#ff9963"/>
-<rect x="54" y="373" width="342" height="65" fill="#ff9963"/>
-<text x="77" y="415" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#201831" >Review meeting notes</text>
-<path d="M348 405h28m-13 -13 13 13 -13 13" fill="none" stroke="#201831" stroke-width="4"/>
 </svg>

@@ -74,10 +74,4 @@ for(const [x,y,h] of [[1329,324,140],[1370,320,92],[595,387,90]]){
 for(let i=0;i<110;i++){let x=n(r()*510)+960,y=n(r()*50)+449;path(`M${x} ${y}l-16 -20 14 9 2 -24 3 24 15 -11 -13 21Z`,black)}
 rect(0,0,1440,480,'url(#dots)');rect(0,0,1440,480,'url(#veil)')
 fs.writeFileSync('docs/desert.svg',v+'</svg>')
-const txt=(x,y,s,size,c,ff='Arial,sans-serif',extra='')=>add(`<text x="${x}" y="${y}" font-family="${ff}" font-size="${size}" font-weight="bold" fill="${c}" ${extra}>${s}</text>`)
-txt(55,74,'03  /  REQUIREMENTS ANALYSIS',23,peach,'monospace','letter-spacing="2"')
-txt(43,201,'Signal',139,cream,'Georgia,serif','font-style="italic" letter-spacing="-7"')
-txt(47,325,'Desk',150,cream,'Arial,sans-serif','letter-spacing="-8"')
-for(let i=0;i<25;i++){const h=n(10+r()*Math.sin(i/25*Math.PI)*75);rect(424+6*i,282-h/2,3,h,peach)}
-rect(54,373,342,65,peach);txt(77,415,'Review meeting notes',24,ink);path('M348 405h28m-13 -13 13 13 -13 13','none',ink,4)
-fs.writeFileSync('art/signal.svg',v+'</svg>')
+fs.writeFileSync('art/signal.svg', v + '</svg>')
